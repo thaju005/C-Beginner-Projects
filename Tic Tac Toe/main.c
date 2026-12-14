@@ -7,6 +7,9 @@ int main(){
     do{
         clear_screen();
         main_menu(arr_pos);
+        if(action == INCOMPLETE_FEATURE){
+            printf("Upcomming feature\n");
+        }
         user_input=menu_getch();
         switch(user_input){
             case 0:

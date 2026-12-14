@@ -20,6 +20,8 @@ void action_message(status_codes action){
             break;
         case PRGM_STARTED:
             break;
+        case INCOMPLETE_FEATURE:
+            break;
         default:
             printf("Status not defined...\n");
             break;
@@ -28,10 +30,13 @@ void action_message(status_codes action){
 
 status_codes do_action(menu_opt opt){
     switch(opt){
-        case NEW_GAME:
-            return new_game();
-        case LOAD_GAME:
-        case HIGH_SCORE:
+        case NEW_GAME: return new_game();
+        case LOAD_GAME: 
+            clear_screen();    
+            return INCOMPLETE_FEATURE;
+        case HIGH_SCORE: 
+            clear_screen();    
+            return INCOMPLETE_FEATURE;
         case GAME_EXIT: return EXIT;
     }
     return INVALID_OPTION;

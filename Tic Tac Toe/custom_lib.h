@@ -22,7 +22,8 @@ typedef enum {
     INVALID_OPTION,
     FILE_OPEN_ERROR,
     SUCCESS,
-    FAIL
+    FAIL,
+    INCOMPLETE_FEATURE
 }status_codes;
 
 typedef struct {
