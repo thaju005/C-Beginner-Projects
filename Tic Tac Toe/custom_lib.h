@@ -7,6 +7,9 @@
 #define CURRENT_DATA "current_data.txt"
 #define PLAYER_NAME_SIZE 21
 
+//Game board data;
+extern char ttt_board[3][3];
+
 //Game menu options
 typedef enum {
     NEW_GAME,
@@ -53,6 +56,7 @@ void action_message(status_codes);
 status_codes new_game(void);
 void start_game(char*,char*,int,int);
 void update_board(int,char[][3],int,char[2]);
+int check_game_status();
 
 //Help Functions
 void show_how_to_use(void);

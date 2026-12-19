@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "custom_lib.h"
 
+char ttt_board[3][3]={{0}};
+
 void action_message(status_codes action){
     switch(action){
         case SUCCESS:
@@ -72,7 +74,7 @@ status_codes new_game(void){
 
 void start_game(char p1[],char p2[],int r,int new_game){
     int ttt_screen_return,flip_symbol=1;
-    char ttt_board[3][3]={{0}},symbol[2];
+    char symbol[2];
     symbol[0]='x';
     symbol[1]='0';
 
@@ -95,4 +97,54 @@ void update_board(int pos,char ttt_board[][3],int flip_symbol, char symbol[2]){
             k++;
         }
     }
+}
+
+int check_game_status(){
+    char symbol;
+    int x,y,conntected=1;
+    for(int i=0;i<3;i++){
+        for(int j=0;j<3;j++){
+            if(ttt_board[i][j] != 0){
+                symbol=ttt_board[i][j];
+                //We need to in 3 horizontal, 3 vertical, 3 daigonal (2).
+                //Righ linear 
+                x=i;
+                y=j;
+                y++;
+                for(int i=0;i<2;i++){
+                    if(x >= 3 && y >= 3){
+                        break;
+                    }
+                    if(ttt_board[x][y] == symbol){
+                        conntected++;
+                    }
+                    if(conntected == 3){
+                        return 1;
+                    }
+                    y++;
+                }
+                conntected = 0;
+
+                //Vertical down
+                x=i;
+                y=j;
+                x++;
+                for(int i=0;i<2;i++){
+                    if(x >= 3 && y >= 3){
+                        break;
+                    }
+                    if(ttt_board[x][y] == symbol){
+                        conntected++;
+                    }
+                    if(conntected == 3){
+                        return 1;
+                    }
+                    x++;
+                }
+                conntected = 0;
+
+            }
+        }
+    }
+    return 0;
 }

@@ -31,9 +31,15 @@ void main_menu(int arr_pos){
 
 //Board Screen
 int ttt_board_screen(char player1[],char player2[],int starting, char ttt_board[3][3],int new_game,int flip_symbol, char symbol[2]){
-    int input=11; 
+    int input=11,game_status=0; 
     static int fn_call=0;
+
     clear_screen();
+    game_status=check_game_status();  
+    if(game_status == 1){
+        printf("%s won the match!!!\n",starting == 1 ? player2 : player1);
+    }
+
     show_player_name(player1,player2,starting,new_game,fn_call);
     show_board(ttt_board);
     show_instruction();
@@ -45,6 +51,7 @@ int ttt_board_screen(char player1[],char player2[],int starting, char ttt_board[
         update_board(input,ttt_board,flip_symbol,symbol);
     }
     fn_call=1;
+    //Check weather anyone won the match, if any one won the fn return 1;
     return input;
 }
 
