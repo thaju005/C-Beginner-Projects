@@ -33,6 +33,7 @@ void main_menu(int arr_pos){
 int ttt_board_screen(char player1[],char player2[],int starting, char ttt_board[3][3],int new_game,int flip_symbol, char symbol[2]){
     int input=11,game_status=0; 
     static int fn_call=0;
+    
 
     clear_screen();
     game_status=check_game_status();  
